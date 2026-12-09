@@ -42,3 +42,19 @@ const object113B = {'name': 'hoge' };
 // .を使った呼び出しでは、変数のルールに則った文字の羅列と、予約語のみを入れることができる
 console.log(interests.const); // 予約語は使用可能
 // console.log(interests.3);  // エラーになる。変数名の頭文字に数字は使えない
+
+
+// 114 Object.keys, values, entries
+// for以外でオブジェクトのキーを取得する方法
+// Object.keysメソッドを使用するとオブジェクトのキーを配列で取得できる
+console.log(Object.keys(person));
+// 配列なのでfor-ofを使用できる
+for (const key of Object.keys(person)) {
+  console.log(key);
+}
+
+// valuesは値を配列で取得できる
+console.log(Object.values(person));
+
+// entriesは各プロパティを個別に配列にしたものを、配列で取得できる
+console.log(Object.entries(person));
