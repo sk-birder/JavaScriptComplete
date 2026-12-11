@@ -13,6 +13,7 @@ const person = {
   const: 'const',             // 予約語constをキーに使用
   'current city': 'Saitama',  // Stringをキーに使用
   3: 3,                       // Numberをキーに使用
+  3.1: 3.1,                   // 小数も使用可能
   [interests]: 'programming', // 式をキーに使用
 };
 
@@ -32,7 +33,7 @@ console.log(person['greeting']());
 
 // 113 オブジェクトのキーは文字列として扱われる
 // オブジェクトのキーは内部的にはStringで管理されている(Symbolのこともあるようだが)
-for (const key of interests) {
+for (const key in person) {
   console.log(typeof key); // stringが9回返される
 }
 // 次の2つの書き方は実質的に同じ
@@ -58,3 +59,38 @@ console.log(Object.values(person));
 
 // entriesは各プロパティを個別に配列にしたものを、配列で取得できる
 console.log(Object.entries(person));
+
+
+// 115 キーの順番
+// Object.keysおよびfor-inループで共通（Object.values, Object.entriesも共通）
+// キーが整数のものが先に呼び出される。整数が小さいものから順番に呼び出し
+// ->キーの整数が3ではなく'3'であっても同じ
+// 整数以外の場合は定義した順番に呼び出される
+// personオブジェクトではキーが3のものが最初に呼び出され、残りは定義した順番に呼び出される
+// conosole.logは統一された仕様ではなく、表示順はブラウザによって異なる。
+
+
+// 116 delete演算子
+const object116 = {
+  hoge: 'hoge',
+  fuga: 'fuga',
+  piyo: 'piyo',
+};
+// deleteの後に消したいプロパティを指定する
+delete object116.fuga;
+delete object116['piyo'];
+console.log(object116);
+
+
+// 117 プロパティの省略気記法
+// 宣言済みの変数・定数と同じ名前のプロパティ・値を設定するときの省略記法
+let name = 'Espresso';
+let size = 350;
+const coffee = {
+  name,  // name: 'Espresso', と書くのと同じ
+  size,  // size: 350, と書くのと同じ
+};
+console.log(coffee);
+
+
+// 118 スプレッド構文
