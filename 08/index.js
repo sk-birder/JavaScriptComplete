@@ -94,3 +94,26 @@ console.log(coffee);
 
 
 // 118 スプレッド構文
+// 同じ内容のオブジェクトを新規作成する時に使用
+const coffee2 = coffee;           // 定数に入るのはオブジェクトのアドレスだけで、違うオブジェクトを作成しているわけではない
+console.log(coffee === coffee2);  // true 定数の名前が違うだけで、同一のオブジェクトを参照しているため
+// スプレッド構文
+const coffee3 = { ...coffee };    // 同じ内容の別オブジェクトを作れる
+console.log(coffee === coffee3);  // false 内容は同じだが別のオブジェクトであるため
+// スプレッド構文に加えて別のプロパティを追加したり、上書きすることもできる
+const coffee4 = {
+  ...coffee,
+  isHot: true,   // プロパティの追加
+  name: 'Latte', // 後に書いたもので上書きされる
+};
+
+// 注意点：スプレッド構文はshallow copy(浅いコピー)である
+// オブジェクトの中にオブジェクトがあると、それを共有してしまう
+coffee.nutritions = { // coffeeにオブジェクトのプロパティを追加
+  calories: 5,
+  sugars: 0,
+};
+const coffee5 = {
+  ...coffee,
+};
+console.log(coffee.nutritions === coffee5.nutritions); // true 同じオブジェクトを参照しているため
