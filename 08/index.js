@@ -117,3 +117,26 @@ const coffee5 = {
   ...coffee,
 };
 console.log(coffee.nutritions === coffee5.nutritions); // true 同じオブジェクトを参照しているため
+// 回避するための正式な記法は特に無い
+// 以下のような書き方などで回避できる。冗長だが
+const coffee6 = {
+  ...coffee,
+  nutritions: {
+    ...coffee.nutritions,
+  },
+};
+console.log(coffee.nutritions === coffee6.nutritions); // false
+
+
+// 119 Object.assign
+// 第1引数のオブジェクトに、第2引数以降のオブジェクトのプロパティを加えて(またはオーバーライドして)返すメソッド
+// 第1引数のオブジェクトが書き換えられ、メソッド自体の戻り値も変更した第1引数のオブジェクトになる
+const o1 = { a: 1 };
+const o2 = { a: 2, b: 2 };
+const o3 = { a: 3, b: 3, c: 3 };
+const newObj = Object.assign(o1, o2, o3); // 基準になるのは第1引数のオブジェクト。第2引数以降は何個も追加でき、同じキーのプロパティは右に書いたものでオーバーライドされる
+console.log(o1 === newObj); // true 同じアドレスを参照している
+// 第1引数に新しいオブジェクトを指定すると、スプレッド構文的な使い方もできる
+const newCoffee = Object.assign({}, coffee, { isHot: true });
+console.log(newCoffee);
+console.log(coffee); // 新しいオブジェクトを作るため、元のオブジェクトに変更はない
