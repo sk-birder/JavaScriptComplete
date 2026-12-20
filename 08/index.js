@@ -140,3 +140,73 @@ console.log(o1 === newObj); // true 同じアドレスを参照している
 const newCoffee = Object.assign({}, coffee, { isHot: true });
 console.log(newCoffee);
 console.log(coffee); // 新しいオブジェクトを作るため、元のオブジェクトに変更はない
+
+
+// 120 分割代入
+// const {}やlet {}と書くと複数の定数・変数にオブジェクトの値を代入できる
+const book = {
+  title: 'JS course',
+  price: 9.99,
+  author: {
+    firstName: 'Yoshi',
+    lastName: 'pi',
+  },
+};
+
+// 以下2行の書き方と
+// const title = book.title;
+// const author = book.author;
+
+// 以下の分割代入の書き方は同じ結果になる
+const { title, author } = book;
+
+console.log(title, author);
+
+// 分割代入で別名をつけるときは以下の書き方になる
+let { title: bookTitle } = book;
+console.log(bookTitle);
+
+// 分割代入でオブジェクトの中のオブジェクトの値を代入するときは以下の書き方になる
+const {
+  author: {firstName, lastName},
+} = book;
+console.log(firstName, lastName);
+// 別名も付けられる
+const {
+  author: {firstName: bookAuthorFirstName, lastName: bookAuthorLastName},
+} = book;
+console.log(bookAuthorFirstName, bookAuthorLastName);
+
+// 分割代入は関数のパラメーターとしても使える
+// 同じキーを持つ複数のオブジェクトに適用でき、また関数スコープのため変数を無駄に増やさずに済む
+// 関数では別名や下に書いた初期値やスプレッドはあまり使わない
+const obj120 = {
+  hoge: 'hoge',
+  fuga: 'fuga',
+  piyo: 'piyo',
+};
+const showObj = (
+  { hoge, fuga, piyo }
+) => { 
+  console.log(hoge);
+};
+showObj(obj120); // 引数の指定をしないとundefinedのプロパティを探すためエラーになる
+// console.log(hoge); // 関数スコープなのでis not definedになる
+
+// 以下はあまり使われない
+// オブジェクトにないキーを指定するとundefinedになる
+const { publisher } = book;
+console.log(publisher);
+// デフォルト値を設定することができる。オブジェクトに該当するプロパティがなかった時に代入される
+const {
+  price = 10,
+  year = 2026,
+} = book;
+console.log(price, year); // priceは9.99のまま、yearだけデフォルト値が代入される
+
+// スプレッド構文的な書き方で、指定していないものをまとめてオブジェクトで取得できる
+const {
+  hoge: hogehoge,
+  ...etc // これはmust be last elementのため、後ろにカンマを付けるとエラーになる。名前は何でも良い
+} = obj120;
+console.log(etc);
