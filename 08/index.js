@@ -210,3 +210,28 @@ const {
   ...etc // これはmust be last elementのため、後ろにカンマを付けるとエラーになる。名前は何でも良い
 } = obj120;
 console.log(etc);
+
+
+// 121 in演算子
+// 指定したキー名のプロパティがオブジェクトにあるときtrueを返す
+console.log('title' in book); // true
+console.log('hoge' in book);  // false
+
+// 条件式ではtruthy/falsyでも同様のことができるが、値がundefinedやnullのときもtrueを返すのが違い
+const obj121 = {
+  undefinedProperty: undefined,
+  nullProperty: null,
+};
+
+if (obj121.undefinedProperty) {
+  console.log('truthy/falsyで判定する場合1'); // 実行されない
+}
+if (obj121.nullProperty) {
+  console.log('truthy/falsyで判定する場合2'); // 実行されない
+}
+if ('undefinedProperty' in obj121) {
+  console.log('inで値がundefinedのプロパティがあるか確認する');
+}
+if ('undefinedProperty' in obj121) {
+  console.log('inで値がnullのプロパティがあるか確認する');
+}
