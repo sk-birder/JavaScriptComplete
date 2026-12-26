@@ -235,3 +235,31 @@ if ('undefinedProperty' in obj121) {
 if ('undefinedProperty' in obj121) {
   console.log('inで値がnullのプロパティがあるか確認する');
 }
+
+
+// 122 Optional Chaining ?.
+// RubyのSafe navigation operator(ぼっち演算子)のようなもの
+// ?.の前の式がundefinedかnullならその時点でundefinedを返し、その後の処理を行わない
+let user = undefined;
+// console.log(user.name); // undefinedやnullに実行するとエラーになる
+console.log(user?.name); // undefinedが返る
+
+// 存在しないものに実行するとエラーになる
+// user122?.name;
+
+// メソッド呼び出し時にも使用可能
+console.log(user?.sayHello());
+
+// 関数オブジェクトの呼び出しにも使用可能
+console.log(user?.());
+
+// [Bracket]を使ったオブジェクトのプロパティ呼び出しにも使える
+console.log(user?.['name']);
+
+// delete演算子でundefinedかnullの値を削除しようとするとtrueが返る
+console.log(delete user?.name);
+// Railsのuser&.destroyに近いかも
+
+// Optional chainingを代入演算子の左辺に記述することはできない
+// 読み取りか削除の際にしか使用できない
+// user?.name = 'hoge'; // Invalid left-hand side in assignment
